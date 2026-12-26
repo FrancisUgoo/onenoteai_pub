@@ -1,0 +1,17 @@
+[Unit]
+Description=OneNoteAI Qwen3-VL Vision Model Server
+After=network.target
+
+[Service]
+Type=simple
+User={{SERVICE_USER}}
+Group={{SERVICE_GROUP}}
+WorkingDirectory={{MODEL_ROOT}}
+
+ExecStart={{LLAMA_SERVER}} -m {{VISION_MODEL_PATH}} --mmproj {{VISION_PROJECTOR_PATH}} --host 127.0.0.1 --port {{VISION_PORT}} --ctx-size 4096 --threads 4 --parallel 1
+
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

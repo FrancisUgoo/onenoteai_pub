@@ -1,0 +1,33 @@
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# AI model weights
+*.gguf
+*.safetensors
+
+# Local application data
+uploads/
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js (future React frontend)
+node_modules/
+dist/
+build/
+
+# Editor and OS files
+.DS_Store
+.vscode/

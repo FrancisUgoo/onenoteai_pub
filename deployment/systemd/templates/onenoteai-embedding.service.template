@@ -1,0 +1,17 @@
+[Unit]
+Description=OneNoteAI Qwen3 Embedding Model Server
+After=network.target
+
+[Service]
+Type=simple
+User={{SERVICE_USER}}
+Group={{SERVICE_GROUP}}
+WorkingDirectory={{MODEL_ROOT}}
+
+ExecStart={{LLAMA_SERVER}} -m {{EMBEDDING_MODEL_PATH}} --host 127.0.0.1 --port {{EMBEDDING_PORT}} --embedding --pooling last --ctx-size 2048 --threads 4 --parallel 1
+
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

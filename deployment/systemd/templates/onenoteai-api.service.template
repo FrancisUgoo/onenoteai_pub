@@ -1,0 +1,22 @@
+[Unit]
+Description=OneNoteAI FastAPI Backend
+After=network.target onenoteai-embedding.service onenoteai-vision.service
+Wants=onenoteai-embedding.service onenoteai-vision.service
+
+[Service]
+Type=simple
+User={{SERVICE_USER}}
+Group={{SERVICE_GROUP}}
+WorkingDirectory={{PYTHON_BACKEND}}
+
+Environment=EMBEDDING_URL=http://127.0.0.1:{{EMBEDDING_PORT}}
+Environment=VISION_URL=http://127.0.0.1:{{VISION_PORT}}
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart={{PYTHON_BACKEND}}/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port {{API_PORT}}
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

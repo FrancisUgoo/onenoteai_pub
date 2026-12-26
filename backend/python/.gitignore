@@ -1,0 +1,26 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local editor and OS files
+.vscode/
+.DS_Store
+
+# AI model weights
+*.gguf
+*.safetensors
+*.bin
+
+# Local application data
+uploads/
+data/
